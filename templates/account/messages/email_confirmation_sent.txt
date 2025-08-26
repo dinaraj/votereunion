@@ -1,0 +1,2 @@
+{% load i18n %}
+{% blocktrans %}Mail de confirmation envoyé à {{email}}{% endblocktrans %}

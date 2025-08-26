@@ -1,0 +1,14 @@
+{% extends 'votes/base.html' %}
+{% block title %}Confirmer votre vote{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Confirmer votre vote</h2>
+    <p><strong>Question :</strong> {{ question.content }}</p>
+    <p><strong>Votre choix :</strong> {{ choix.name }}</p>
+    <form method="post" action="{% url 'votes:vote_soumettre' seance.slug question.id %}">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit">Confirmer</button>
+      <a class="btn btn-light" href="{% url 'votes:question_detail' seance.slug question.id %}">Modifier</a>
+    </form>
+  </div>
+{% endblock %}

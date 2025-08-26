@@ -1,0 +1,46 @@
+{% extends '_base/base.html' %}
+{% load i18n %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block head_title %}{% trans "Connexion" %}{% endblock %}
+
+{% block content %}
+  <div class="container-xxl">
+    <div class="row">
+      <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xxl-4 offset-xxl-4">
+        <div>
+          <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" method="POST" action="{% url 'account_login' %}">
+            <div class="text-center mb-11">
+              <h1 class="text-gray-900 fw-bolder mb-3">{% trans 'Connexion' %}</h1>
+              <div class="text-gray-500 fw-semibold fs-6">{% trans 'Veuillez vous identifier' %}</div>
+            </div>
+            <!--begin::Heading-->
+            {% csrf_token %}
+            {{ form|crispy }}
+            {% if redirect_field_value %}
+              <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}"/>
+            {% endif %}
+            <div class="d-grid mb-10">
+              <button class="btn btn-primary" type="submit">{% trans "Connexion" %}</button>
+            </div>
+            <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
+              {% comment %}
+              <a class="float-end" href="{% url 'account_reset_password' %}">{% trans "Mot de passe oublié ?" %}</a>
+              {% endcomment %}
+            </div>
+            {% comment %}
+            <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
+              <a class="" href="{% url 'common:public_signup' %}">{% trans "Créer mon compte client" %}</a>
+            </div>
+            {% endcomment %}
+          </form>
+          <!--end::Form-->
+        </div>
+        <!--end::Wrapper-->
+      </div>
+      <!--end::Form-->
+    </div>
+  </div>
+{% endblock %}
+

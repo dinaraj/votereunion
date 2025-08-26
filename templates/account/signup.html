@@ -1,0 +1,41 @@
+{% extends '_base/base_login.html' %}
+
+{% load crispy_forms_tags %}
+{% load i18n %}
+
+{% block head_title %}{% trans "Signup" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h2>{% trans "S'inscrire sur" %} {{ APP_NAME }}</h2>
+          <br>
+          <p>{% trans "Vous avez déjà un compte ?" %} <a href="{{ login_url }}">{% trans "Connectez-vous ici" %}</a>.</p>
+        
+          <form class="signup" id="signup_form" method="post" action="{% url 'account_signup' %}">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="mb-3">
+              <small>
+                <label class="d-block">
+                  <input type="checkbox" class="me-2" name="accept_terms" required><strong>{% trans "J'ai lu et j'accepte les conditions ci-dessous" %}</strong>
+                </label>
+                {% trans "En cliquant sur S’inscrire, vous acceptez nos" %} <a target="_blank" href="">{% trans "Conditions générales" %}</a>.
+                {% trans "Découvrez comment nous recueillons, utilisons et partageons vos données en lisant notre" %} <a target="_blank" href="">{% trans "Politique d’utilisation des données" %}</a>
+                {% trans "et comment nous utilisons les cookies et autres technologies similaires en consultant notre" %} <a target="_blank" href="">{% trans "Politique d’utilisation des cookies" %}</a>.
+              </small>            
+            </div>
+            {% if redirect_field_value %}
+              <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+            {% endif %}
+            <button type="submit" name="valid" class="btn btn-success">{% trans "S'inscrire" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

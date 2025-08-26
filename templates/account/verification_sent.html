@@ -1,0 +1,31 @@
+{% extends "_base/base_login.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Vérifiez votre adresse mail" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h2>{% trans "S'inscrire sur" %} {{ APP_NAME }}</h2>
+        
+          <div class="alert alert-success mt-5" role="alert">
+            <div class="alert-message">
+              <h3>{% trans 'Votre inscription a bien été prise en compte !' %}</h3>
+              <h4>{% trans 'Dernière étape :' %} {% trans 'confirmez votre adresse e-mail' %}</h4>
+              <p>{% trans "Il ne vous reste plus qu'à confirmer votre adresse e-mail en cliquant sur le lien contenu dans le mail que nous vous avons envoyé" %}.</p>
+              <p>{% trans "Pensez à regarder dans vos spams" %}.</p>
+              <p>{% trans "Si vous n'avez pas reçu le mail dans les 15 minutes" %},
+                <a href="/contact"> {% trans "merci de nous contacter" %}</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

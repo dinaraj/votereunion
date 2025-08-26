@@ -1,0 +1,97 @@
+{% extends "_base/base_invite.html" %}
+
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+{% block head_title %}{% trans "E-mail Addresses" %}{% endblock %}
+
+{% block content %}
+<div class="card">
+<div class="card-body">
+  
+  <a class="btn btn-secondary mb-5" href="{% url 'user_profile:view' %}">{% trans 'Retour' %}</a>
+<h1>{% trans "Changement d'adresse mail" %}</h1>
+
+
+<p>a
+  {% blocktrans %}
+    Pour changer votre adresse mail, vous devez saisir la nouvelle adresse, puis cliquer sur le lien de confirmation envoyé sur cette adresse.
+  {% endblocktrans %}
+</p>
+
+{% if can_add_email %}
+<div class="row mb-5">
+  <div class="col-xl-6">
+    <h3>{% trans "Nouvelle adresse mail" %}</h3>
+    <form method="post" action="{% url 'account_email' %}" class="add_email">
+      {% csrf_token %}
+      {% crispy form %}
+      <button class="btn btn-primary" name="action_add" type="submit">{% trans "Valider" %}</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+
+{% if user.emailaddress_set.all %}
+<p>{% trans 'The following e-mail addresses are associated with your account:' %}</p>
+
+<form action="{% url 'account_email' %}" class="email_list" method="post">
+  {% csrf_token %}
+  <fieldset class="blockLabels">
+
+    {% for emailaddress in user.emailaddress_set.all %}
+    <div class="ctrlHolder mb-3">
+      <label for="email_radio_{{forloop.counter}}" class="{% if emailaddress.primary %}primary_email{%endif%}">
+
+        <input id="email_radio_{{forloop.counter}}" type="radio" name="email" 
+        {% if emailaddress.primary or user.emailaddress_set.count == 1 %}checked="checked" {% endif %} value="{{emailaddress.email}}" />
+
+        <span class="me-5">{{ emailaddress.email }}</span>
+        {% if emailaddress.verified %}
+        <span class="badge bg-success">{% trans "Verified" %}</span>
+        {% else %}
+        <span class="badge bg-danger">{% trans "Unverified" %}</span>
+        {% endif %}
+        {% if emailaddress.primary %}
+        <span class="badge bg-primary">{% trans "Primary" %}</span>
+        {% endif %}
+      </label>
+    </div>
+    {% endfor %}
+
+    <div class="buttonHolder">
+      <button class="btn btn-light" type="submit" name="action_primary">{% trans 'Make Primary' %}</button>
+      <button class="btn btn-light" type="submit" name="action_send">{% trans 'Re-send Verification' %}</button>
+      <button class="btn btn-danger" type="submit" name="action_remove">{% trans 'Remove' %}</button>
+    </div>
+
+  </fieldset>
+</form>
+
+{% else %}
+<p><strong>{% trans 'Warning:'%}</strong> {% trans "You currently do not have any e-mail address set up. You should
+  really add an e-mail address so you can receive notifications, reset your password, etc." %}</p>
+
+{% endif %}
+
+</div>
+</div>
+{% endblock %}
+
+
+{% block extra_body %}
+<script type="text/javascript">
+  (function () {
+    var message = "{% trans 'Do you really want to remove the selected e-mail address?' %}";
+    var actions = document.getElementsByName('action_remove');
+    if (actions.length) {
+      actions[0].addEventListener("click", function (e) {
+        if (!confirm(message)) {
+          e.preventDefault();
+        }
+      });
+    }
+  })();
+</script>
+{% endblock %}

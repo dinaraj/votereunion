@@ -1,0 +1,21 @@
+{% extends "_base/base_login.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Compte inactif" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h2>{% trans "Compte inactif" %}</h2>
+        
+          <h4 class="my-5">{% trans "Ce compte n'est pas actif ou été supprimé" %}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

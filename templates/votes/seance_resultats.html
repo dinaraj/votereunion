@@ -1,0 +1,24 @@
+{% extends 'votes/base.html' %}
+{% block title %}Résultats – {{ seance.name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Résultats – {{ seance.name }}</h2>
+    <p class="muted">Page projetable.</p>
+  </div>
+
+
+  {% for b in blocks %}
+    <div class="card">
+      <h3>Question #{{ b.q.id }}</h3>
+      <p>{{ b.q.content }}</p>
+      <ul>
+        {% for row in b.rows %}
+          <li>{{ row.libelle }} : {{ row.count }} ({{ row.pct }}%)</li>
+        {% endfor %}
+      </ul>
+      <p class="muted">Total : {{ b.total }} vote(s)</p>
+    </div>
+  {% empty %}
+    <div class="card">Aucune question.</div>
+  {% endfor %}
+{% endblock %}

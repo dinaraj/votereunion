@@ -1,0 +1,14 @@
+{% extends 'votes/base.html' %}
+{% block title %}{{ seance.name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>{{ seance.name }}</h2>
+    <p class="muted">{{ seance.description|linebreaksbr }}</p>
+    {% if participant %}
+      <p>Vous faites déjà partie de cette séance.</p>
+      <a class="btn btn-primary" href="{% url 'votes:seance_home' seance.slug %}">Accéder au vote</a>
+    {% else %}
+      <a class="btn btn-primary" href="{% url 'votes:seance_entrer' seance.slug %}">Entrer dans la séance</a>
+    {% endif %}
+  </div>
+{% endblock %}

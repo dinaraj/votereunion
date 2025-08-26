@@ -1,0 +1,14 @@
+{% extends 'votes/base.html' %}
+{% block title %}Question {{ question.id }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Question #{{ question.id }}</h2>
+    <p>{{ question.content }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Continuer</button>
+      <a class="btn btn-light" href="{% url 'votes:seance_home' seance.slug %}">Annuler</a>
+    </form>
+  </div>
+{% endblock %}

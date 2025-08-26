@@ -1,0 +1,29 @@
+{% extends 'votes/base.html' %}
+{% block title %}Votes – {{ seance.name }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>{{ seance.name }}</h2>
+    <p class="muted">Actualisez la page pour voir les nouvelles questions ouvertes.</p>
+    <a class="btn btn-light" href="{% url 'votes:seance_resultats' seance.slug %}">Voir les résultats</a>
+  </div>
+
+
+  {% for q in questions %}
+    <div class="card">
+      <h3>Question #{{ q.id }}</h3>
+      <p>{{ q.content }}</p>
+      <p class="muted">
+        {% if q.is_active %}Ouverte{% else %}Fermée{% endif %} • {{ q.votes_count }} vote(s) • Participation: {{ q.participation_rate }}%
+      </p>
+      {% if q.is_active %}
+        {% if q.id in voted_qids %}
+          <em>Vous avez déjà voté.</em>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'votes:question_detail' seance.slug q.id %}">Voter</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="card">Aucune question pour le moment.</div>
+  {% endfor %}
+{% endblock %}

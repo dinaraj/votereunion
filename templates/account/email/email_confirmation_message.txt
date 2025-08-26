@@ -1,0 +1,20 @@
+{% extends "account/email/base_message.txt" %}
+{% load account %}
+{% load i18n %}
+
+{% block content %}
+{% autoescape off %}
+{% user_display user as user_display %}
+Bonjour {{ user_display }},
+
+Votre compte OLACSL+ est créé.
+
+{% if code %}
+Pour confirmer votre adresse mail, veuillez saisir le code suivant dans votre navigateur : {{ code }}
+{% else %}
+Pour confirmer votre adresse mail, veuillez cliquer sur ce lien ou le copier/coller dans votre navigateur : {{ activate_url }}
+{% endif %}
+Si ce n'était pas vous, vous pouvez ignorer ce message.
+
+{% endautoescape %}
+{% endblock %}

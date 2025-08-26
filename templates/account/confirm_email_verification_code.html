@@ -1,0 +1,57 @@
+{% extends "_base/base_login.html" %}
+{% load i18n %}
+{% load allauth account %}
+{% load crispy_forms_tags %}
+
+{% block head_title %}
+  {% translate "Email Verification" %}
+{% endblock head_title %}
+{% block content %}
+  <div class="container-xxl">
+    <div class="row">
+      <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xxl-4 offset-xxl-4">
+        <div>
+          {% element h1 %}
+            {% translate "Enter Email Verification Code" %}
+          {% endelement %}
+          {% setvar email_link %}
+            <a href="mailto:{{ email }}">{{ email }}</a>
+          {% endsetvar %}
+          {% element p %}
+            {% blocktranslate %}We’ve sent a code to {{ email_link }}. The code expires shortly, so please enter it soon.{% endblocktranslate %}
+          {% endelement %}
+          {% url 'account_email_verification_sent' as action_url %}
+          {% element form form=form method="post" action=action_url tags="entrance,email,verification" %}
+            {% slot body %}
+              {% csrf_token %}
+              {% element fields form=form unlabeled=True %}
+              {% endelement %}
+              {{ redirect_field }}
+            {% endslot %}
+            {% slot actions %}
+              <div>
+                <button type="submit" class="btn btn-success">{% trans 'Confirmer' %}</button>
+                {% if cancel_url %}
+                  {% element button href=cancel_url tags="link,cancel" class="btn btn-danger" %}
+                    {% translate "Cancel" %}
+                  {% endelement %}
+                {% else %}
+                  <button form="logout-from-stage" type="submit" class="btn btn-danger">{% trans 'Annuler' %}</button>
+                {% endif %}
+              </div>
+            {% endslot %}
+          {% endelement %}
+          {% if not cancel_url %}
+            <form id="logout-from-stage"
+                  method="post"
+                  action="{% url 'account_logout' %}">
+              <input type="hidden" name="next" value="{% url 'account_login' %}">
+              {% csrf_token %}
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+{% endblock content %}
